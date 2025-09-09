@@ -5,6 +5,7 @@ from unittest.mock import Mock
 from praktikum.burger import Burger
 from praktikum.ingredient import Ingredient
 from praktikum.bun import Bun
+from data.test_data import BurgerTestData
 
 
 class TestBurger:
@@ -52,12 +53,7 @@ class TestBurger:
         assert burger.ingredients == [mock_ing2, mock_ing1]
 
 
-    @pytest.mark.parametrize('bun_price, ingredients_price, expected_price',
-                      [(100, [100, 100], 400),
-                       (200, [200, 200], 800),
-                       (300, [300, 300], 1200),
-                       (200, [300, 200], 900),
-                       (300, [300, 100], 1000)])
+    @pytest.mark.parametrize('bun_price, ingredients_price, expected_price', BurgerTestData.BUN_PR)
     def test_get_price_burger(self, bun_price, ingredients_price, expected_price):
         """Проверяем, что метод get_price корректно рассчитывает итоговую цену.
         Цена = 2 * цена булочки + сумма цен ингредиентов.
@@ -77,18 +73,8 @@ class TestBurger:
         assert burger.get_price() == expected_price
 
 
-    @pytest.mark.parametrize('bun_name, bun_price, ingredients_data, expected_parts',
-                             [('black bun', 100, [('FILLING', 'cutlet', 100)], ['(==== black bun ====)',
-                                                                           '= filling cutlet =',
-                                                                           'Price: 300']),
-                              ('white bun', 200, [('SAUCE', 'sour cream', 200)], ['(==== white bun ====)',
-                                                                             '= sauce sour cream =',
-                                                                             'Price: 600']),
-                              ('red bun', 300, [('FILLING', 'sausage', 300), ('SAUCE', 'chili sauce', 300)], ['(==== red bun ====)',
-                                                                                                         '= filling sausage =',
-                                                                                                         '= sauce chili sauce =',
-                                                                                                         'Price: 1200'])])
-    def test_get_receipt(self, bun_name, bun_price, ingredients_data, expected_parts):
+    @pytest.mark.parametrize('bun_name, bun_price, ingredients_data, expected_receipt', BurgerTestData.RECEIPT_DATA)
+    def test_get_receipt(self, bun_name, bun_price, ingredients_data, expected_receipt):
         """Проверяем, что метод get_receipt формирует корректный чек.
         В чеке должны быть:
         - Название булочки (сверху и снизу)
@@ -110,9 +96,7 @@ class TestBurger:
             burger.add_ingredient(mock_ing)
 
         receipt = burger.get_receipt()
-        for part in expected_parts:
-            assert part in receipt
-
+        assert receipt == expected_receipt
 
 
 
